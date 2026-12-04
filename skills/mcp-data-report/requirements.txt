@@ -1,0 +1,4 @@
+# 写报告代码时常用的库
+python-docx>=1.1
+reportlab>=4.0
+matplotlib>=3.8

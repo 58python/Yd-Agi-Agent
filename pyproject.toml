@@ -1,0 +1,18 @@
+[project]
+name = "mcp-dump-demo"
+version = "0.1.0"
+description = "MCP 返回值自动落盘 + 智能报表 Web 演示"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+exclude = [".venv", "output", "work", "runtime", "logs", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

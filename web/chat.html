@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小合 · 智能体问答</title>
+<link rel="stylesheet" href="/static/chat.css?v=20261116d">
+</head>
+<body class="chat-page">
+<div class="chat-app">
+  <header class="chat-topbar">
+    <div class="chat-links">
+      <a class="back-link" href="/">← 返回工作台</a>
+      <a class="back-link" href="/?history=1">历史会话</a>
+    </div>
+    <div class="chat-title">
+      <h1 id="reportTitle">报告任务</h1>
+      <p id="reportMeta">正在加载任务信息…</p>
+    </div>
+    <div class="chat-actions">
+      <span id="statusPill" class="status-pill running">加载中</span>
+      <button id="panelToggle" class="ghost-btn" type="button">内容面板</button>
+    </div>
+  </header>
+
+  <main class="chat-main" id="chatMain">
+    <div class="chat-col">
+      <section class="chat-thread" id="thread">
+        <div class="thread-inner" id="threadInner">
+          <div class="chat-loading">正在加载报告任务…</div>
+        </div>
+      </section>
+
+      <form class="composer" id="composer" autocomplete="off" hidden>
+        <div class="composer-box">
+          <textarea id="chatInput" rows="1" placeholder="继续询问这份报告，例如：PM2.5 峰值出现在几点？"></textarea>
+          <button id="chatSend" class="composer-send" type="submit" aria-label="发送" data-state="send" disabled>
+            <svg class="send-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 4a1 1 0 0 1 1 1v11.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 16.6V5a1 1 0 0 1 1-1Z"/></svg>
+            <svg class="stop-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <p class="composer-tip">回答基于当前报告内容生成 · Enter 发送，Shift + Enter 换行</p>
+      </form>
+    </div>
+
+    <aside class="content-panel" id="contentPanel" aria-hidden="true">
+      <div class="content-head">
+        <div class="content-title"><span>▤</span> 报告文档</div>
+        <div class="content-tabs" role="tablist">
+          <button class="content-tab active" data-tab="preview" type="button">文档</button>
+          <button class="content-tab" data-tab="chapters" type="button">章节</button>
+          <button class="content-tab" data-tab="charts" type="button">图表</button>
+        </div>
+        <a id="panelDownload" class="panel-download" href="#" hidden>
+          <span>⤓</span><em>下载 Word</em>
+        </a>
+        <button id="panelCollapse" class="icon-btn" type="button" title="收起内容面板">⟩</button>
+      </div>
+      <div class="content-body">
+        <div class="content-placeholder" id="panelPlaceholder">
+          <span>◫</span>
+          <p>报告生成中，完成后可在这里查看预览、章节和图表。</p>
+        </div>
+        <section class="content-pane" data-pane="preview" hidden>
+          <iframe id="previewFrame" title="报告预览"></iframe>
+        </section>
+        <section class="content-pane" data-pane="chapters" hidden>
+          <div class="chapter-list" id="chapterList"></div>
+          <article class="chapter-article doc-render" id="chapterArticle" hidden></article>
+        </section>
+        <section class="content-pane" data-pane="charts" hidden>
+          <div class="chart-gallery" id="chartGallery"></div>
+        </section>
+      </div>
+    </aside>
+    <button id="panelExpand" class="panel-expand" type="button" hidden>展开内容</button>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/chat.js?v=20261116d"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小合 · 新建报告</title>
+<link rel="stylesheet" href="/static/style.css?v=20261112d">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1L3.6 11l6.1-2.3L12 2.6Z" fill="currentColor"/>
+          <circle cx="18.6" cy="5.4" r="1.5" fill="currentColor" opacity=".7"/>
+          <circle cx="5.4" cy="18.6" r="1.2" fill="currentColor" opacity=".55"/>
+        </svg>
+      </span>
+      <div>
+        <h1>小合</h1>
+        <p>生态环境AI助手 · 新建报告</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="health" class="health checking">环境检查中…</span>
+      <button id="historyBtn" class="ghost-btn" type="button">▤ 历史报告库</button>
+      <a class="back-home" href="/">⌂ 返回工作台</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <h2><span class="chev">›</span> 对象与时间</h2>
+        <span class="panel-tag">空气质量日报</span>
+      </div>
+
+      <div class="form-row">
+        <label>报告对象
+          <select id="objectType">
+            <option value="city">城市</option>
+          </select>
+        </label>
+        <label>城市
+          <select id="city"></select>
+        </label>
+        <label class="grow">分析日期
+          <input id="date" type="date">
+        </label>
+      </div>
+
+      <div class="quick-row">
+        <button type="button" class="chip" data-day="0">今日</button>
+        <button type="button" class="chip" data-day="-1">昨日</button>
+        <span class="cutoff">数据截至 <b id="cutoff">--</b></span>
+      </div>
+
+      <div class="section-head">
+        <h2>报告框架</h2>
+        <button id="editFramework" class="ghost-btn small" type="button">整篇编辑</button>
+        <div class="spacer"></div>
+        <button id="saveTemplate" class="ghost-btn small" type="button">▣ 保存模板</button>
+        <button id="resetTemplate" class="ghost-btn small" type="button">↻ 恢复模板</button>
+      </div>
+
+      <div class="framework-wrap" id="frameworkWrap">
+        <textarea id="framework" spellcheck="false"></textarea>
+      </div>
+      <div id="outlinePreview" class="outline-preview"></div>
+
+      <div class="form-foot">
+        <label class="grow">格式要求
+          <input id="formatRequirements" type="text">
+        </label>
+        <label class="num">正文篇幅
+          <span class="num-input">
+            <input id="wordLimit" type="number" min="300" max="8000" step="100">
+            <em>字以内</em>
+          </span>
+        </label>
+        <label>导出格式
+          <select id="exportFormat">
+            <option value="word">Word</option>
+            <option value="pdf">PDF</option>
+          </select>
+        </label>
+        <button id="generateBtn" class="primary-btn" type="button">✦ 生成报告</button>
+      </div>
+      <p id="formError" class="form-error"></p>
+    </section>
+
+    <aside class="panel guide-panel">
+      <div class="panel-head">
+        <h2><span class="chev">›</span> 生成流程</h2>
+        <span class="panel-tag">小合 · 智能报表</span>
+      </div>
+
+      <div class="guide-steps">
+        <div class="guide-step">
+          <i>1</i>
+          <div><b>确认对象与时间</b><span>选择城市与分析日期，数据统计截至当日 16:00。</span></div>
+        </div>
+        <div class="guide-step">
+          <i>2</i>
+          <div><b>校对报告框架</b><span>小合按章节大纲取数、统计并逐章撰写，可整篇编辑或保存为模板。</span></div>
+        </div>
+        <div class="guide-step">
+          <i>3</i>
+          <div><b>提交并实时查看</b><span>进入对话后可见取数、统计与写作进度，完成后在右栏预览报告文档。</span></div>
+        </div>
+      </div>
+
+      <div class="guide-note">
+        <b>数据与产物</b>
+        <ul>
+          <li>六项污染物数据来自日报接口（config.json 配置）</li>
+          <li>自动生成图表、预览页与 Word / PDF 文档</li>
+          <li>支持在对话中继续追问、修订章节</li>
+        </ul>
+      </div>
+
+      <p class="guide-tip">生成过程中离开页面不会中断任务，可在「历史报告库」重新进入。</p>
+    </aside>
+  </div>
+</div>
+
+<aside id="historyDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>历史报告库</h2>
+    <button id="closeHistory" class="icon-btn" type="button">×</button>
+  </div>
+  <div id="historyList" class="history-list"></div>
+</aside>
+<div id="drawerMask" class="drawer-mask"></div>
+<div id="toast" class="toast"></div>
+
+<script src="/static/app.js?v=20261113a"></script>
+</body>
+</html>

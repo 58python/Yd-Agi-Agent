@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小合 · 智能报告</title>
+<link rel="stylesheet" href="/static/home.css?v=20261113a">
+</head>
+<body class="home-page">
+<div class="home-shell">
+  <aside class="side">
+    <a class="side-brand" href="/">
+      <span class="side-logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1L3.6 11l6.1-2.3L12 2.6Z" fill="currentColor"/>
+          <circle cx="18.6" cy="5.4" r="1.5" fill="currentColor" opacity=".7"/>
+          <circle cx="5.4" cy="18.6" r="1.2" fill="currentColor" opacity=".55"/>
+        </svg>
+      </span>
+      <span class="side-brand-text"><b>小合</b><small>生态环境AI助手</small></span>
+    </a>
+
+    <button id="newChatBtn" class="side-new" type="button"><span>＋</span> 新建对话</button>
+
+    <nav class="side-nav" aria-label="主导航">
+      <a class="side-item active" href="/" aria-current="page"><span class="side-ico">▤</span>智能报告</a>
+      <button id="historyToggle" class="side-item" type="button" aria-expanded="false">
+        <span class="side-ico">◷</span>历史会话
+        <span class="side-chev" aria-hidden="true">⌄</span>
+      </button>
+      <div class="side-sessions" id="historyList" hidden></div>
+    </nav>
+
+    <div class="side-foot">
+      <span class="side-avatar">合</span>
+      <span class="side-foot-text"><b>小合</b><small>智能报表</small></span>
+      <span class="side-live" title="数据源与模型已接入"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>AI智能报告 <span>你的得力助手</span></h1>
+        <p>智能创作，赋予工作生活无限可能，让效率与便捷触手可及。选择模板后，小合会按大纲取数、统计、逐章撰写并排版 Word / PDF。</p>
+      </div>
+      <img class="hero-art" src="/static/assets/xiaohe-robot.png" alt="">
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="wb-tab active" type="button" data-tab="templates" aria-selected="true">报告模板</button>
+        <button class="wb-tab" type="button" data-tab="outline" aria-selected="false">大纲写作</button>
+      </div>
+      <div class="toolbar-right">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="tplSearch" type="search" placeholder="模板搜索">
+        </label>
+        <button id="myReportsBtn" class="outline-btn" type="button">▤ 我的报告</button>
+      </div>
+    </div>
+
+    <section id="templatesView" class="wb-view">
+      <div id="templateGrid" class="wb-grid"></div>
+      <section class="wb-favorites">
+        <h2><span class="wb-fav-star">✦</span> 我的收藏</h2>
+        <div id="favoriteGrid" class="wb-grid wb-grid-fav"></div>
+        <p id="favEmpty" class="wb-empty" hidden>收藏为空，点击模板右上角的 ☆ 即可收藏。</p>
+      </section>
+    </section>
+
+    <section id="outlineView" class="wb-view" hidden>
+      <div class="wb-outline-card">
+        <span class="wb-outline-icon">✦</span>
+        <h2>大纲写作</h2>
+        <p>在「新建报告」里维护报告框架，小合会按大纲逐章生成正文、图表和 Word / PDF。</p>
+        <button id="goNewBtn" class="wb-primary" type="button">去新建报告 →</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section id="genModal" class="wb-gen" role="dialog" aria-modal="true" aria-labelledby="genTitle" hidden>
+  <header class="wb-gen-head">
+    <div class="wb-gen-title">
+      <h2 id="genTitle">生成报告</h2>
+      <p>按模板生成，可调整大纲与格式要求</p>
+    </div>
+    <button id="genClose" class="wb-icon-btn" type="button" aria-label="关闭">×</button>
+  </header>
+  <div class="wb-gen-body">
+    <div class="wb-gen-meta">
+      <label>报告城市<select id="genCity"></select></label>
+      <label id="genDateWrap">分析日期<input id="genDate" type="date"></label>
+    </div>
+    <div class="wb-gen-meta" id="genRangeWrap" hidden>
+      <label>统计开始<input id="genStart" type="date"></label>
+      <label>统计结束<input id="genEnd" type="date"></label>
+    </div>
+
+    <section class="wb-gen-block">
+      <div class="wb-gen-block-head">
+        <h3><span>✦</span> 大纲内容要求</h3>
+        <button class="wb-gen-ai" type="button" data-ai="outline">✎ AI帮我优化</button>
+      </div>
+      <p class="wb-gen-hint">按最终报告结构填写章节标题、数据口径与分析重点</p>
+      <textarea id="genOutline" rows="10" maxlength="5000" spellcheck="false"></textarea>
+      <div class="wb-gen-count"><span id="genOutlineCount">0</span>/5000</div>
+    </section>
+
+    <section class="wb-gen-block">
+      <div class="wb-gen-block-head">
+        <h3><span>✦</span> 报告格式要求</h3>
+        <button class="wb-gen-ai" type="button" data-ai="format">✎ AI帮我优化</button>
+      </div>
+      <p class="wb-gen-hint">设置整篇报告的表达方式与输出规范</p>
+      <textarea id="genFormat" rows="6" maxlength="5000" spellcheck="false"></textarea>
+      <div class="wb-gen-count"><span id="genFormatCount">0</span>/5000</div>
+    </section>
+
+    <section class="wb-gen-block">
+      <div class="wb-gen-block-head">
+        <h3><span>✦</span> 快捷格式设置</h3>
+      </div>
+      <div class="wb-gen-options">
+        <label>输出格式
+          <select id="genOutput">
+            <option value="word">Word (.docx)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+        </label>
+        <label>语言风格
+          <select id="genStyle">
+            <option>正式公文</option>
+            <option>简洁专业</option>
+            <option>通俗解读</option>
+          </select>
+        </label>
+        <label>文档版式
+          <select id="genLayout">
+            <option>标准报告（含封面）</option>
+            <option>简报版（无封面）</option>
+          </select>
+        </label>
+        <label>正文篇幅
+          <select id="genWords">
+            <option value="600">600 字</option>
+            <option value="1000">1000 字</option>
+            <option value="1500" selected>1500 字</option>
+            <option value="3000">3000 字</option>
+          </select>
+        </label>
+      </div>
+    </section>
+  </div>
+  <footer class="wb-gen-foot">
+    <p id="genError" class="wb-gen-error"></p>
+    <button id="genCancel" class="wb-gen-cancel" type="button">取消</button>
+    <button id="genSubmit" class="wb-primary" type="button">生成报告 →</button>
+  </footer>
+</section>
+<div id="genMask" class="wb-mask"></div>
+
+<aside id="reportDrawer" class="wb-drawer" aria-hidden="true">
+  <div class="wb-drawer-head">
+    <div><b>我的报告</b><span id="drawerCount"></span></div>
+    <button id="drawerClose" class="wb-icon-btn" type="button" aria-label="关闭">×</button>
+  </div>
+  <div id="reportList" class="wb-report-list"></div>
+</aside>
+<div id="drawerMask" class="wb-mask"></div>
+<div id="toast" class="wb-toast"></div>
+
+<script src="/static/home.js?v=20261113a"></script>
+</body>
+</html>

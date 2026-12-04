@@ -1,0 +1,28 @@
+# 环境与密钥
+.env
+.venv/
+venv/
+
+# 运行产物
+work/
+output/
+runtime/
+logs/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 日志与临时文件
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 前端依赖
+node_modules/
